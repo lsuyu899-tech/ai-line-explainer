@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>划线解释器</title>
+    <link rel="stylesheet" href="sidepanel.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>划线解释器</h1>
+        <p id="statusText">等待选中文本</p>
+      </div>
+      <button id="settingsButton" class="icon-button" title="设置" aria-label="设置">⚙</button>
+    </header>
+
+    <main>
+      <section id="latestView" class="latest empty">
+        <p>选中网页里的术语后点击“解释”，结果会出现在这里。</p>
+      </section>
+
+      <section class="history-section">
+        <div class="section-head">
+          <h2>历史</h2>
+          <button id="clearButton">清空</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+    </main>
+
+    <script src="sidepanel.js"></script>
+  </body>
+</html>

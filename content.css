@@ -1,0 +1,7 @@
+::highlight(ai-line-explainer-selection) {
+  background: rgba(20, 184, 166, 0.2);
+  text-decoration-line: underline;
+  text-decoration-color: #0f766e;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}

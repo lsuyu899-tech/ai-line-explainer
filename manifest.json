@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "划线解释器 MVP",
+  "description": "选中网页里的术语或句子，用 AI 结合上下文解释清楚。兼容 Chrome / Edge，可接入 OpenAI 兼容协议和 Anthropic 协议。",
+  "version": "0.3.4",
+  "minimum_chrome_version": "114",
+  "permissions": [
+    "contextMenus",
+    "sidePanel",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://*/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "划线解释器"
+  },
+  "options_page": "options.html",
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

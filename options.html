@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>划线解释器设置</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <h1>划线解释器设置</h1>
+        <p>兼容 Chrome 和 Microsoft Edge。API Key 仅保存在本机浏览器扩展本地存储中，正式发布给他人使用时建议改为后端代理。</p>
+        <p id="versionText" class="hint"></p>
+      </header>
+
+      <section>
+        <h2>AI 服务</h2>
+        <div class="grid">
+          <label>
+            <span>接口协议</span>
+            <select id="apiProtocol">
+              <option value="openai-compatible">OpenAI 兼容协议</option>
+              <option value="anthropic">Anthropic 协议</option>
+            </select>
+          </label>
+
+          <label>
+            <span>模型</span>
+            <input id="model" type="text" spellcheck="false">
+          </label>
+        </div>
+
+        <label>
+          <span>API Base URL</span>
+          <input id="apiBaseUrl" type="url" spellcheck="false">
+        </label>
+        <p id="endpointHint" class="hint"></p>
+
+        <label>
+          <span>API Key</span>
+          <input id="apiKey" type="password" autocomplete="off">
+        </label>
+        <div class="row">
+          <button id="saveKey">保存 Key</button>
+          <button id="testConnection" class="secondary">测试连接</button>
+          <button id="testExplanation" class="secondary">测试解释</button>
+          <button id="clearKey" class="secondary">清除 Key</button>
+        </div>
+        <p id="keyStatus" class="hint"></p>
+        <p id="testStatus" class="hint"></p>
+      </section>
+
+      <section>
+        <h2>解释偏好</h2>
+        <div class="grid">
+          <label>
+            <span>解释深度</span>
+            <select id="explanationDepth">
+              <option value="brief">简短</option>
+              <option value="balanced">适中</option>
+              <option value="deep">深入</option>
+            </select>
+          </label>
+
+          <label>
+            <span>解释风格</span>
+            <select id="explanationStyle">
+              <option value="plain">通俗</option>
+              <option value="technical">专业</option>
+              <option value="analogy">类比</option>
+            </select>
+          </label>
+        </div>
+
+        <label>
+          <span>上下文字数上限</span>
+          <input id="maxContextChars" type="number" min="200" max="1800" step="100">
+        </label>
+
+        <label class="check">
+          <input id="saveHistory" type="checkbox">
+          <span>保存本地解释历史</span>
+        </label>
+
+        <label class="check">
+          <input id="enableCache" type="checkbox">
+          <span>缓存重复解释，减少请求次数</span>
+        </label>
+      </section>
+
+      <section class="security">
+        <h2>安全边界</h2>
+        <ul>
+          <li>插件只在你点击解释后发送选中文本和少量上下文。</li>
+          <li>OpenAI 兼容协议会请求 Base URL 下的 <code>/chat/completions</code>。</li>
+          <li>Anthropic 协议会请求 Base URL 下的 <code>/v1/messages</code>。</li>
+          <li>非本机地址建议只使用 HTTPS，避免 API Key 明文传输。</li>
+          <li>客户端保存 Key 不能抵御本机恶意软件或被篡改的扩展环境。</li>
+        </ul>
+      </section>
+
+      <footer>
+        <button id="saveSettings">保存设置</button>
+        <span id="saveStatus"></span>
+      </footer>
+    </main>
+
+    <script src="options.js"></script>
+  </body>
+</html>
